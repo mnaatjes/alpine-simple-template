@@ -1,0 +1,19 @@
+services:
+  alpine:
+    build:
+      context: . # Reference Dockerfile in root directory
+      args:
+        - ADD_NANO=false
+        - ADD_SQLITE=false
+        - ADD_PY=true
+    ports:
+      - "${FLASK_PORT}:${FLASK_PORT}"   # Map environmental variable port
+    container_name: simple
+    tty: true   # teletypewriter for simulated terminal
+    stdin_open: true  # Keep container running
+    volumes:
+      - ./mount:/mnt
+      - ./app:/app
+    environment:
+      - FLASK_PORT=${FLASK_PORT}  # Make argument available inside container
+      - ADD_PY="true"

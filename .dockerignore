@@ -1,0 +1,16 @@
+# Docker Ignore 
+
+# Docker related files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Git repo files
+.git
+.gitignore
+
+# Ignore volumes until Run-time
+/mount
+
+# Docs / Readme
+README.md
